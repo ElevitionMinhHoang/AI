@@ -1,0 +1,27 @@
+# Data
+kaggle_3m/
+lgg-mri-segmentation/
+*.zip
+
+# Models
+*.h5
+*.hdf5
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+~$*
+
+# Outputs
+outputs/
+logs/

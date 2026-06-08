@@ -1,0 +1,15 @@
+[server]
+headless = true
+port = 8501
+enableCORS = false
+maxUploadSize = 200
+
+[theme]
+primaryColor = "#06b6d4"
+backgroundColor = "#0a0e17"
+secondaryBackgroundColor = "#1a2235"
+textColor = "#e8edf5"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
