@@ -6,6 +6,7 @@ import os, io, time
 import numpy as np
 from PIL import Image
 import streamlit as st
+import gdown
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 import tensorflow as tf
@@ -18,6 +19,7 @@ from tensorflow.keras.applications import VGG16
 
 IMG_SIZE = 256
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model_unet_vgg16_attention.h5")
+GDRIVE_FILE_ID = '1OZhq4-n1_Nt1q89XMTjfRVWfH4P-CTUP'
 
 # ── Model Architecture ───────────────────────────────
 def conv_bn_relu(x, filters):
@@ -47,6 +49,11 @@ def decoder_block(x, skip, filters, prefix=""):
 
 @st.cache_resource(show_spinner="🧠 Đang tải mô hình AI...")
 def load_model():
+    if not os.path.exists(MODEL_PATH):
+        st.info("Đang tải file mô hình AI (300MB) từ Google Drive. Quá trình này chỉ diễn ra một lần, vui lòng đợi...")
+        url = f'https://drive.google.com/uc?id={GDRIVE_FILE_ID}'
+        gdown.download(url, MODEL_PATH, quiet=False)
+
     vgg = VGG16(weights='imagenet', include_top=False, input_shape=(IMG_SIZE, IMG_SIZE, 3))
     vgg.trainable = False
     s1 = vgg.get_layer("block1_conv2").output

@@ -6,3 +6,4 @@ scikit-learn
 tqdm
 streamlit
 protobuf==3.20.3
+gdown
